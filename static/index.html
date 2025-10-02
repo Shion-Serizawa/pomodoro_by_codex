@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f2933" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>Pomodoro Timer</title>
+  </head>
+  <body>
+    <header class="app-header" role="banner">
+      <h1 class="app-title">Pomodoro Timer</h1>
+      <button id="installButton" class="ghost" hidden aria-haspopup="dialog">
+        アプリをインストール
+      </button>
+    </header>
+    <main id="app" class="app" role="main">
+      <section class="timer" aria-live="polite">
+        <p class="state" id="timerState">読み込み中…</p>
+        <p class="time" id="timeDisplay" aria-label="残り時間">00:00</p>
+        <p class="cycles" id="cycleInfo"></p>
+      </section>
+      <section class="controls" aria-label="コントロール">
+        <button id="startButton" class="primary">開始</button>
+        <button id="pauseButton">一時停止</button>
+        <button id="resumeButton">再開</button>
+        <button id="resetButton" class="ghost">リセット</button>
+      </section>
+      <section class="settings" aria-labelledby="settingsTitle">
+        <h2 id="settingsTitle">設定</h2>
+        <form id="settingsForm">
+          <div class="field">
+            <label for="workLength">作業 (分)</label>
+            <input id="workLength" name="work" type="number" min="1" max="180" step="1" required />
+          </div>
+          <div class="field">
+            <label for="breakLength">休憩 (分)</label>
+            <input id="breakLength" name="break" type="number" min="1" max="60" step="1" required />
+          </div>
+          <div class="field">
+            <label for="longBreakLength">長休憩 (分)</label>
+            <input
+              id="longBreakLength"
+              name="longBreak"
+              type="number"
+              min="1"
+              max="60"
+              step="1"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="cyclesPerLong">長休憩の間隔 (サイクル)</label>
+            <input
+              id="cyclesPerLong"
+              name="cyclesPerLong"
+              type="number"
+              min="1"
+              max="12"
+              step="1"
+              required
+            />
+          </div>
+          <div class="field checkbox">
+            <label>
+              <input id="autoStartToggle" type="checkbox" />
+              次のフェーズを自動で開始
+            </label>
+          </div>
+          <div class="field checkbox">
+            <label>
+              <input id="wakeLockToggle" type="checkbox" />
+              画面スリープを防止（対応ブラウザのみ）
+            </label>
+          </div>
+        </form>
+      </section>
+    </main>
+    <aside id="overlay" class="overlay" role="dialog" aria-modal="true" hidden>
+      <div class="overlay-content">
+        <h2 id="overlayTitle"></h2>
+        <p id="overlayMessage"></p>
+        <div class="overlay-actions">
+          <button id="overlayPrimary" class="primary">次へ進む</button>
+          <button id="overlaySecondary" class="ghost">待機する</button>
+        </div>
+      </div>
+    </aside>
+    <template id="toastTemplate">
+      <div class="toast" role="status" aria-live="polite"></div>
+    </template>
+    <noscript>
+      <p class="noscript">JavaScriptを有効にするとタイマーが動作します。</p>
+    </noscript>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
