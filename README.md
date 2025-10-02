@@ -51,15 +51,19 @@ endpoints are implemented in this phase; only static delivery is active.
   8. Deploy を押下 → 成功後、割り当てられた URL で動作確認
 
   Note:
-  - 本プロジェクトはサーバ側でビルドしません。`static/app.ts` を編集したら必ず `deno task build` → `git add static/app.js` → push してください。
-  - `main.ts` は `app.js` に `Cache-Control: no-cache` を付与するため、更新反映しやすくなっています。SW キャッシュ更新が必要な場合は強制リロード or SW の Unregister を行ってください。
+  - 本プロジェクトはサーバ側でビルドしません。`static/app.ts` を編集したら必ず `deno task build` →
+    `git add static/app.js` → push してください。
+  - `main.ts` は `app.js` に `Cache-Control: no-cache`
+    を付与するため、更新反映しやすくなっています。SW キャッシュ更新が必要な場合は強制リロード or SW
+    の Unregister を行ってください。
 
 - Option B: 既存リポジトリからの再デプロイ
   - 変更: `deno task build` → `git commit` → `git push`
   - Deno Deploy 側は自動で再デプロイされます（GitHub 連携有効時）
 
 - Option C: 手動アップロードを避ける理由
-  - Deploy は GitHub 連携が最も簡単・再現性が高いです。CLI の `deployctl` は現在は推奨ではなく、GitHub 連携での自動化を推します。
+  - Deploy は GitHub 連携が最も簡単・再現性が高いです。CLI の `deployctl`
+    は現在は推奨ではなく、GitHub 連携での自動化を推します。
 
 **Git 初期設定メモ**
 
@@ -70,4 +74,3 @@ endpoints are implemented in this phase; only static delivery is active.
 - 既存リポジトリに後から追加する場合:
   - `git remote add origin https://github.com/<yourname>/<repo>.git`
   - `git push -u origin main`
-

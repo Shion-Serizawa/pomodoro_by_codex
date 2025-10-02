@@ -139,6 +139,7 @@ const overlayPrimary = document.getElementById("overlayPrimary") as HTMLButtonEl
 const overlaySecondary = document.getElementById("overlaySecondary") as HTMLButtonElement;
 const toastTemplate = document.getElementById("toastTemplate") as HTMLTemplateElement;
 const installButton = document.getElementById("installButton") as HTMLButtonElement;
+const fullscreenButton = document.getElementById("fullscreenButton") as HTMLButtonElement;
 
 const timer = new Timer();
 let settings = loadSettings();
@@ -341,7 +342,7 @@ async function requestFullscreen() {
 }
 
 function handleStart() {
-  void requestFullscreen();
+  // 開始時は全画面を要求しない
   void requestNotificationPermission();
   completedFocusCycles = 0;
   startPhase("focus");
@@ -555,11 +556,39 @@ function bindEvents() {
   });
 }
 
+function bindFullscreenControl() {
+  const syncLabel = () => {
+    const isFull = !!document.fullscreenElement;
+    fullscreenButton.textContent = isFull ? "全画面終了" : "全画面";
+    fullscreenButton.setAttribute("aria-pressed", String(isFull));
+    fullscreenButton.setAttribute("aria-label", isFull ? "全画面を終了" : "全画面にする");
+  };
+  syncLabel();
+
+  fullscreenButton.addEventListener("click", async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (e) {
+      console.warn("Fullscreen toggle failed", e);
+      showToast("全画面の切り替えに失敗しました");
+    } finally {
+      syncLabel();
+    }
+  });
+
+  document.addEventListener("fullscreenchange", syncLabel);
+}
+
 function init() {
   initSettingsForm();
   bindEvents();
   initOverlayActions();
   registerShortcuts();
+  bindFullscreenControl();
   registerWakeLockVisibilityHandler();
   initInstallPrompt();
   registerServiceWorker();
